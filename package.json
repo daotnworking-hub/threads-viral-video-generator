@@ -1,7 +1,7 @@
 {
   "name": "threads-remotion",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Threads-style comment reader video generator (Remotion)",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {

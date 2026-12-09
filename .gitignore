@@ -11,3 +11,7 @@ preview_*.png
 public/clips/
 *.webm
 
+public/*
+!public/README.md
+*.mp3
+*.mp4

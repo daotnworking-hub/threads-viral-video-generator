@@ -1,58 +1,42 @@
-# 📱 Threads Viral Video Automation (Full HD 1080p • 3s ASMR Scene Switching)
+# Threads Comment Reader — vertical video generator
 
-Tự động hóa sản xuất video viral chủ đề Threads (định dạng 9:16 dọc cho TikTok, Reels, YouTube Shorts) với độ phân giải **Full HD (1080x1920)**, cơ chế **chuyển cảnh 3 giây/lần** với kho footage ASMR & Thí nghiệm cuốn hút thị giác và giọng đọc AI đa nhân vật.
+A small pipeline that turns a Threads-style post and its replies into a 1080×1920 video for TikTok, Reels and Shorts: one comment card at a time, a neural voice reading each card, and a background that changes every 3 seconds.
 
----
+Built with [Remotion](https://www.remotion.dev/) (React), Python and FFmpeg.
 
-## ✨ Điểm Nổi Bật
+## What it does
 
-- 🎬 **Chuyển cảnh 3 giây/lần đa dạng chủ đề (Multi-Topic Viral ASMR):** Tự động luân chuyển liên tục giữa các chủ đề thị giác cuốn hút bậc nhất:
-  - 🌌 **Thiên văn & Vũ trụ sâu:** Mô phỏng Lỗ đen 4K NASA bẻ cong không thời gian, du hành Tinh vân bong bóng 3D, Cực quang phương Bắc vẫy sóng.
-  - ❄️ **Thí nghiệm khoa học & ASMR:** Tinh thể tuyết đóng băng bong bóng xà phòng, Cắt cát động lực học bằng dao lam, Phản ứng đổi màu hóa học cầu vồng.
-  - 🍣 **Ẩm thực & Chế biến nghệ thuật:** Đầu bếp Nhật thái cá hồi sashimi 4K, Dòng chảy bọt kem Espresso Crema siêu cận, Áp chảo cá hồi bơ sôi xèo xèo.
-  - 🏺 **Thủ công mỹ nghệ:** Bàn xoay vuốt gốm đất sét êm dịu.
-- 📱 **Độ phân giải Full HD (1080 × 1920):** Sắc nét từng chi tiết trên mọi màn hình điện thoại.
-- 💬 **1 Thẻ bình luận duy nhất tại mỗi thời điểm:** Đọc tới đâu chuyển sang thẻ đó với hiệu ứng Spring Animation mượt mà.
-- 🎨 **Giao diện Threads Light 100% nguyên bản:** Header Threads dạng kính mờ, avatar bo tròn với badge dấu cộng `+`, thống kê tương tác (`♡`, `💬`, `🔁`, `➢`), thanh phản hồi dưới cùng.
-- 🎙️ **Giọng đọc AI đa nhân vật:** Luân phiên Giọng Nam (`vi-VN-NamMinhNeural`) và Giọng Nữ (`vi-VN-HoaiMyNeural`), tốc độ 1.35x dứt khoát, âm lượng to rõ.
+- **Voice and timing.** `gen_threads_light_voices.py` reads each card with Microsoft Edge neural TTS, alternating a male and a female Vietnamese voice, speeds the audio up slightly and writes a frame-accurate timeline (`src/threads_light_timeline.json`).
+- **Background montage.** `download_space_asmr.py` fetches four public-domain / Creative Commons clips from Wikimedia Commons (add your own licensed clips for the other shots listed in `build_asmr_montage.py`); `build_asmr_montage.py` cuts them into a 3-second-per-shot 1080p montage with FFmpeg.
+- **Render.** `src/ThreadsCommentReader.tsx` draws a light Threads-style UI (frosted header, avatar, like / reply counts) and animates each card in with a spring as its line starts.
 
----
+## Run it
 
-## 🚀 Cài Đặt & Sử Dụng
-
-### 1. Cài đặt thư viện:
 ```bash
 npm install
-pip install edge-tts gTTS
+pip install edge-tts
+
+python gen_threads_light_voices.py     # voice + timeline
+python download_space_asmr.py          # background clips
+python build_asmr_montage.py           # 3 s montage
+npx remotion studio                    # preview
+npx remotion render ThreadsCommentReader out/threads_comment_reader.mp4
 ```
 
-### 2. Tạo giọng đọc & Timeline:
-```bash
-python gen_threads_light_voices.py
+FFmpeg must be on your `PATH`. Generated audio and video go to `public/` and are not committed.
+
+## Structure
+
+```
+src/ThreadsCommentReader.tsx      Remotion composition (1080×1920, 30 fps)
+src/threads_light_timeline.json   card text and frame timings (generated)
+gen_threads_light_voices.py       TTS + timeline
+download_space_asmr.py            background clip download
+build_asmr_montage.py             montage builder
 ```
 
-### 3. Tạo montage nền ASMR chuyển cảnh 3s:
-```bash
-python build_asmr_montage.py
-```
+The post and comments in the sample script are fictional.
 
-### 4. Xuất video hoàn chỉnh:
-```bash
-npx remotion render ThreadsCommentReader out/threads_asmr_viral_1080p.mp4 --concurrency=4
-```
+## License
 
----
-
-## 📂 Cấu Trúc Thư Mục
-
-- `PROMPTS.md`: Lưu trữ toàn bộ Prompt và kịch bản chuẩn cho video.
-- `WORKFLOW_GUIDE.md`: Hướng dẫn chi tiết quy trình 3s chuyển cảnh.
-- `build_asmr_montage.py`: Script tự động tạo video nền 19 cảnh ASMR 1080p.
-- `gen_threads_light_voices.py`: Script Python tạo giọng đọc và đồng bộ hóa frame.
-- `src/ThreadsCommentReader.tsx`: Component Remotion Full HD 1080x1920.
-
----
-
-## 📄 Bản Quyền & Giấy Phép
-Dự án được xây dựng và phát triển bởi **daotnworking-hub**.
-Giấy phép: MIT License.
+MIT
